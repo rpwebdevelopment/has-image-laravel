@@ -14,7 +14,7 @@ class ImagePath implements CastsAttributes
     public function get(Model $model, string $key, mixed $value, array $attributes)
     {
         if (
-            !method_exists($model, 'setImageDetails')
+            !method_exists($model, 'getImageDetails')
             || !method_exists($model, 'getImage')
         ) {
             return $value;
@@ -23,8 +23,9 @@ class ImagePath implements CastsAttributes
         /** @var ImageDetails $imageDetails */
         $imageDetails = $model->getImageDetails();
         $field = str_replace($imageDetails->attributePrefix . '_', '', $key);
+        $filepath = $model->{$field};
 
-        return $model->getImage($field);
+        return $model->getImage($filepath);
     }
 
     public function set(Model $model, string $key, mixed $value, array $attributes)
