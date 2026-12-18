@@ -21,7 +21,7 @@ class ImagePath implements CastsAttributes
         }
 
         /** @var ImageDetails $imageDetails */
-        $imageDetails = $model->setImageDetails();
+        $imageDetails = $model->getImageDetails();
         $field = str_replace($imageDetails->attributePrefix . '_', '', $key);
 
         return $model->getImage($field);
