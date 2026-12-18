@@ -10,14 +10,18 @@ class ImageDetails
 {
     public array $imageFields = ['image'];
     public string $imageFolder = 'images';
+    public string $attributePrefix = 'has_image';
     public string $storageDisk = 'public';
     public bool $maintainFilename = false;
+    public bool $appends = false;
 
     public static function create(
         string $imageDirectory = 'images',
         array $imageFields = ['image'],
         ?string $storageDisk = null,
-        bool $maintainFilename = false
+        bool $maintainFilename = false,
+        bool $appends = false,
+        string $attributePrefix = 'has_image'
     ): static {
         $self = new self();
 
@@ -25,6 +29,8 @@ class ImageDetails
         $self->imageFields = $imageFields;
         $self->storageDisk = $storageDisk ?? config('has-image-laravel.default', 'local');
         $self->maintainFilename = $maintainFilename;
+        $self->appends = $appends;
+        $self->attributePrefix = $attributePrefix;
 
         return $self;
     }
