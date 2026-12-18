@@ -63,12 +63,23 @@ class Foo extends Model
         * $maintainFilename parameter is optional (false by default)
         * if true, the uploaded file will maintain the original filename
         * as uploaded. If false a hashed filename will be used.
+        *
+        * $appends parameter is optional (false by default)
+        * if true, the model will cast a prefixed attribute to return
+        * the absolute filepath
+        * 
+        * $attributePrefix is optional ('has_image' by default)
+        * this is the prefix applied to the attribute if $appends is
+        * true. The below configuration would cast an attribute of
+        * `path_logo` to the `Foo` model
         */
         return ImageDetails::create(
             imageDirectory: 'DIR_NAME',
             imageFields: ['logo'],
             storageDisk: 'public',
-            maintainFilename: true
+            maintainFilename: true,
+            appends: true,
+            attributePrefix: 'path'
         );
     }
 }

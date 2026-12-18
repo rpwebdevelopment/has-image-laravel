@@ -8,6 +8,7 @@ use enshrined\svgSanitize\Sanitizer;
 use Illuminate\Contracts\Filesystem\Filesystem;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use RPWebDevelopment\HasImageLaravel\Casts\ImagePath;
 use RPWebDevelopment\HasImageLaravel\Dto\ImageDetails;
 
 trait HasImage
@@ -27,9 +28,24 @@ trait HasImage
         });
     }
 
+    protected function initializeHasImage(): void
+    {
+        $this->setImageDetails();
+
+        if (!$this->imageDetails->appends) {
+            return;
+        }
+
+        $fields = $this->imageDetails?->imageFields ?? [];
+        $prefix = $this->imageDetails->attributePrefix . '_';
+        foreach ($fields as $field) {
+            $this->casts[$prefix . $field] = ImagePath::class;
+        }
+    }
+
     private function setImageDetails(): void
     {
-        $this->imageDetails = $this->imageDetails ?? $this->getImageDetails();
+        $this->imageDetails ??= $this->getImageDetails();
     }
 
     protected function storeImage(): void
